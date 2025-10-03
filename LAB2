@@ -1,0 +1,92 @@
+// --- DRY (Don't Repeat Yourself) ---
+// Устранение дублирования логики расчета totalPrice:
+public class OrderService
+{
+    private double CalculateTotal(int quantity, double price) => quantity * price;
+
+    public void CreateOrder(string productName, int quantity, double price)
+    {
+        double totalPrice = CalculateTotal(quantity, price);
+        Console.WriteLine($"Order for {productName} created. Total: {totalPrice}");
+    }
+
+    public void UpdateOrder(string productName, int quantity, double price)
+    {
+        double totalPrice = CalculateTotal(quantity, price);
+        Console.WriteLine($"Order for {productName} updated. New total: {totalPrice}");
+    }
+}
+
+// Использование общего базового класса:
+public abstract class Vehicle
+{
+    protected string Name;
+    protected Vehicle(string name) { Name = name; }
+
+    public void Start() => Console.WriteLine($"{Name} is starting");
+    public void Stop() => Console.WriteLine($"{Name} is stopping");
+}
+
+public class Car : Vehicle
+{
+    public Car() : base("Car") { }
+}
+
+public class Truck : Vehicle
+{
+    public Truck() : base("Truck") { }
+}
+
+// --- KISS (Keep It Simple, Stupid) ---
+// Без избыточных абстракций — простой калькулятор:
+public class Calculator
+{
+    public void Add(int a, int b)
+    {
+        Console.WriteLine(a + b);
+    }
+}
+
+// Без ненужных паттернов — просто используем класс:
+public class SimpleService
+{
+    public void DoSomething()
+    {
+        Console.WriteLine("Doing something...");
+    }
+}
+
+public class Client
+{
+    public void Execute()
+    {
+        var service = new SimpleService();
+        service.DoSomething();
+    }
+}
+
+// --- YAGNI (You Aren't Gonna Need It) ---
+// Только нужный класс без абстракций:
+public class Circle
+{
+    private double _radius;
+
+    public Circle(double radius)
+    {
+        _radius = radius;
+    }
+
+    public double CalculateArea()
+    {
+        return Math.PI * _radius * _radius;
+    }
+}
+
+// Только необходимые параметры:
+public class MathOperations
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+}
